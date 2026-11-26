@@ -1,8 +1,10 @@
 #Projet Tic Tac toe
 """
+<<<<<<< HEAD
 Description : premier projet ensemble
 Auteurs : Hakimi zahra 
 Date : AAAA-MM-JJ
+=======
 Version : 0.1.0
 """
 def main():
