@@ -1,6 +1,6 @@
 #Projet Tic Tac toe
 """
-Description : 
+Description : Premier Jeu interactif
 Auteurs : Prénom Nom 
  Zahra Hakimi
 Date : 2026.11.26
