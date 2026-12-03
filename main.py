@@ -20,18 +20,17 @@ def display_grid(Grille):
 
 def play_ground():
     Grille = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
-
+    joueur_courant=0
     is_complete = False
     while is_complete == False:
-        display_grid(Grille)
-        player1 = int(input("Choose one case player 1: "))
-        position = player1 - 1
-        Grille[position] = "X"
-        display_grid(Grille)
 
-        player2 = int(input("Choose one case player 2: "))
-        position = player2 -1
-        Grille[position] = "O"
+
+        player = int(input(f"Choose one case player {(joueur_courant % 2) + 1}: "))
+        position = player -1
+        if (joueur_courant % 2) == 0:
+            Grille[position] = "X"
+        else:
+            Grille[position] = "O"
         display_grid(Grille)
         nombreasC = 0
         for i in range(len(Grille)):
@@ -40,6 +39,7 @@ def play_ground():
                 print(nombreasC)
             print(i)
         is_complete = nombreasC == 9
+        joueur_courant += 1
 
 
 
