@@ -2,7 +2,7 @@
 """
 
 Description : premier projet ensemble
-Auteurs : Hakimi zahra, Parastoo Hakimi
+Auteurs :  PARASTOO HAKIMI, ZAHRA HAKIMI 
 Date : 2026.11.26
 
 Version : 0.1.0
