@@ -33,10 +33,14 @@ def play_ground():
         position = player2 -1
         Grille[position] = "O"
         display_grid(Grille)
+        nombreasC = 0
         for i in range(len(Grille)):
             if Grille[i] == "X" or Grille[i] == "O":
-                is_complete = True
-                break
+                nombreasC += 1
+                print(nombreasC)
+            print(i)
+        is_complete = nombreasC == 9
+
 
 
 
