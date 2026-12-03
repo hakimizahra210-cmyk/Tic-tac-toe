@@ -24,7 +24,11 @@ def play_ground():
     player1 = int(input("Choose one case player 1: "))
     position = player1 - 1
     Grille[position] = "X"
+    display_grid(Grille)
 
+    player2 = int(input("Choose one case player 2: "))
+    position = player2 -1
+    Grille[position] = "O"
     display_grid(Grille)
 
 
