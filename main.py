@@ -31,6 +31,7 @@ def play_ground():
             Grille[position] = "X"
         else:
             Grille[position] = "O"
+
         display_grid(Grille)
         nombreasC = 0
         for i in range(len(Grille)):
