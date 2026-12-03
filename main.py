@@ -7,6 +7,8 @@ Date : 2026.11.26
 
 Version : 0.1.0
 """
+from queue import Full
+
 print("Bienvenue au jeu")
 
 def display_grid(Grille):
@@ -19,17 +21,23 @@ def display_grid(Grille):
 def play_ground():
     Grille = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
-    display_grid(Grille)
+    is_complete = False
+    while is_complete == False:
+        display_grid(Grille)
+        player1 = int(input("Choose one case player 1: "))
+        position = player1 - 1
+        Grille[position] = "X"
+        display_grid(Grille)
 
-    player1 = int(input("Choose one case player 1: "))
-    position = player1 - 1
-    Grille[position] = "X"
-    display_grid(Grille)
+        player2 = int(input("Choose one case player 2: "))
+        position = player2 -1
+        Grille[position] = "O"
+        display_grid(Grille)
+        for i in range(len(Grille)):
+            if Grille[i] == "X" or Grille[i] == "O":
+                is_complete = True
+                break
 
-    player2 = int(input("Choose one case player 2: "))
-    position = player2 -1
-    Grille[position] = "O"
-    display_grid(Grille)
 
 
 
