@@ -78,9 +78,12 @@ def play_ground():
         # ADDED: Check who is the winner
         winner = check_winner(Grille)
 
+
         if winner != None:
+            display_grid(Grille)
             print(f"Player {winner} wins!")
             is_complete = True
+
 
         else:
             nombreasC = 0
@@ -90,7 +93,7 @@ def play_ground():
                     nombreasC += 1
 
             is_complete = nombreasC == 9
-            
+
             if is_complete:
                 print("It's a draw!")
 
