@@ -7,7 +7,6 @@ Date : 2026.11.26
 
 Version : 0.1.0
 """
-from queue import Full
 
 print("Bienvenue au jeu")
 
@@ -18,32 +17,72 @@ def display_grid(Grille):
     print("---------")
     print(Grille[6], "|", Grille[7], "|", Grille[8])
 
+
+# ADDED: Function to check the winner
+def check_winner(Grille):
+    combinations = [
+        (0, 1, 2), (3, 4, 5), (6, 7, 8),
+        (0, 3, 6), (1, 4, 7), (2, 5, 8),
+        (0, 4, 8), (2, 4, 6)
+    ]
+
+    for a, b, c in combinations:
+        if Grille[a] == Grille[b] == Grille[c]:
+            if Grille[a] == "X" or Grille[a] == "O":
+                return Grille[a]
+
+    return None
+
+
 def play_ground():
     Grille = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
-    joueur_courant=0
+
+    joueur_courant = 0
     is_complete = False
+
     while is_complete == False:
 
-
         player = int(input(f"Choose one case player {(joueur_courant % 2) + 1}: "))
-        position = player -1
+        position = player - 1
+
+        # ADDED: Check if position is valid
+        if position < 0 or position > 8:
+            print("Choose a number between 1 and 9")
+            continue
+
+        # ADDED: Check if the case is already occupied
+        if Grille[position] == "X" or Grille[position] == "O":
+            print("This case is already occupied!")
+            continue
+
         if (joueur_courant % 2) == 0:
             Grille[position] = "X"
+
         else:
             Grille[position] = "O"
 
         display_grid(Grille)
-        nombreasC = 0
-        for i in range(len(Grille)):
-            if Grille[i] == "X" or Grille[i] == "O":
-                nombreasC += 1
-                print(nombreasC)
-            print(i)
-        is_complete = nombreasC == 9
+
+        # ADDED: Check who is the winner
+        winner = check_winner(Grille)
+
+        if winner != None:
+            print(f"Player {winner} wins!")
+            is_complete = True
+
+        else:
+            nombreasC = 0
+
+            for i in range(len(Grille)):
+                if Grille[i] == "X" or Grille[i] == "O":
+                    nombreasC += 1
+
+            is_complete = nombreasC == 9
+
+            if is_complete:
+                print("It's a draw!")
+
         joueur_courant += 1
-
-
-
 
 
 play_ground()
