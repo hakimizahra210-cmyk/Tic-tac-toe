@@ -16,7 +16,23 @@ def display_grid(Grille):
     print(Grille[3], "|", Grille[4], "|", Grille[5])
     print("---------")
     print(Grille[6], "|", Grille[7], "|", Grille[8])
+         
 
+
+#ask for a valid position 
+def demande_position():
+
+    position= input("choose a case")
+
+    position=position.rstrip()
+    position=position.lstrip()
+
+    if position.isdigit():
+        position=int(position)
+        if position>=1 and position<=9:
+            return position
+    print("Please enter a number between 1 and 9")
+    return None
 
 # ADDED: Function to check the winner
 def check_winner(Grille):
@@ -41,14 +57,13 @@ def play_ground():
     is_complete = False
 
     while is_complete == False:
+        display_grid(Grille)
 
-        player = int(input(f"Choose one case player {(joueur_courant % 2) + 1}: "))
+        player=demande_position()
+        if player==None:
+            continue
         position = player - 1
 
-        # ADDED: Check if position is valid
-        if position < 0 or position > 8:
-            print("Choose a number between 1 and 9")
-            continue
 
         # ADDED: Check if the case is already occupied
         if Grille[position] == "X" or Grille[position] == "O":
