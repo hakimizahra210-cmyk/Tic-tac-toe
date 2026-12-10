@@ -74,7 +74,6 @@ def play_ground():
         else:
             Grille[position] = "O"
 
-        display_grid(Grille)
 
         # ADDED: Check who is the winner
         winner = check_winner(Grille)
