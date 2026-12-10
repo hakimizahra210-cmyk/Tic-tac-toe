@@ -20,7 +20,7 @@ def display_grid(Grille):
  #ask for a valid positionn
 def demande_position():
 
-    position= input("choose a case")
+    position= input("choose a case: ")
 
     position=position.rstrip()
     position=position.lstrip()
