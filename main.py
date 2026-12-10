@@ -84,7 +84,6 @@ def play_ground():
 
         joueur_courant += 1
 
-
 play_ground()
 
 
