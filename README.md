@@ -41,7 +41,6 @@ Accéder au dossier
 bash
 cd nom-du-projet
 
-
 Lancer le jeu
 Exécuter la commande suivante :
 bash
@@ -55,23 +54,6 @@ Chaque joueur choisit une case en entrant un numéro entre 1 et 9.
 Une case déjà occupée ne peut pas être sélectionnée.
 Le premier joueur qui aligne trois symboles identiques gagne.
 Si toutes les cases sont occupées sans qu'il y ait de gagnant, la partie se termine par une égalité.
-Exemple de grille
-
-1 | 2 | 3
----------
-4 | 5 | 6
----------
-7 | 8 | 9
-
-
-Structure du projet
-
-Tic-Tac-Toe/
-│
-├── tic_tac_toe.py
-│
-└── README.md
-
 
 Améliorations possibles
 Pour les prochaines versions, nous pourrions ajouter :
