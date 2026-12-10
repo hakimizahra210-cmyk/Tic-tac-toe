@@ -90,6 +90,9 @@ def play_ground():
                     nombreasC += 1
 
             is_complete = nombreasC == 9
+            
+            if is_complete:
+                print("It's a draw!")
 
 
         joueur_courant += 1
