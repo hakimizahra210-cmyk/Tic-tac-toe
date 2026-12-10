@@ -16,10 +16,8 @@ def display_grid(Grille):
     print(Grille[3], "|", Grille[4], "|", Grille[5])
     print("---------")
     print(Grille[6], "|", Grille[7], "|", Grille[8])
-         
 
-
-#ask for a valid position 
+ #ask for a valid positionn
 def demande_position():
 
     position= input("choose a case")
@@ -32,7 +30,7 @@ def demande_position():
         if position>=1 and position<=9:
             return position
     print("Please enter a number between 1 and 9")
-    return None
+    return None        
 
 # ADDED: Function to check the winner
 def check_winner(Grille):
